@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="High-End Book Boutique. Curated with patience. A calmer way to choose your next book.">
+  <title>High-End Book Boutique — Curated with patience</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="High-End Book Boutique — Home">Book Boutique</a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#curations">Curations</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#letter">Letter</a></li>
+        </ul>
+      </nav>
+      <div class="search-wrap">
+        <label for="search-input" class="visually-hidden">Search books by mood, theme or author</label>
+        <input type="search" id="search-input" class="search-input" placeholder="Ask for a mood, a theme, or an author…" autocomplete="off" aria-label="Search books">
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main">
+    <section id="hero" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <p id="welcome-back" class="welcome-back" role="status" aria-live="polite" hidden>Welcome back. Your shelf remembers.</p>
+        <h1 id="hero-heading" class="hero-heading">Books that feel like home</h1>
+        <p class="hero-subhead">If you tell us how you feel, we’ll find what fits. A calmer way to choose your next book.</p>
+        <div class="hero-ctas">
+          <a href="#collection" class="btn btn-primary">Explore the Curated Shelf</a>
+          <a href="#search-input" class="btn btn-secondary">Talk to the Librarian</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="collection section" aria-labelledby="collection-heading">
+      <div class="section-inner">
+        <h2 id="collection-heading" class="section-heading">The Collection</h2>
+        <p class="section-intro">Curated with patience.</p>
+        <div class="filter-chips" role="group" aria-label="Filter by category">
+          <button type="button" class="chip chip-active" data-category="all">All</button>
+          <button type="button" class="chip" data-category="Mindset">Mindset</button>
+          <button type="button" class="chip" data-category="Business">Business</button>
+          <button type="button" class="chip" data-category="Psychology">Psychology</button>
+          <button type="button" class="chip" data-category="Classics">Classics</button>
+        </div>
+        <div id="book-grid" class="book-grid" role="list"></div>
+        <p id="no-results" class="no-results" hidden>No books match your search. Try another mood or theme.</p>
+      </div>
+    </section>
+
+    <section id="curations" class="curations section" aria-labelledby="curations-heading">
+      <div class="section-inner">
+        <h2 id="curations-heading" class="section-heading">Curations</h2>
+        <p class="section-intro">Hand-picked shelves for how you want to feel.</p>
+        <div class="glass-cards">
+          <article class="glass-card">
+            <h3 class="glass-card-title">Quiet evenings</h3>
+            <p class="glass-card-text">Books for when you need to slow down and be present.</p>
+          </article>
+          <article class="glass-card">
+            <h3 class="glass-card-title">Clarity & focus</h3>
+            <p class="glass-card-text">Ideas that help you think clearly and choose deliberately.</p>
+          </article>
+          <article class="glass-card">
+            <h3 class="glass-card-title">New perspective</h3>
+            <p class="glass-card-text">Stories and minds that shift how you see the world.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about section" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <h2 id="about-heading" class="section-heading">About</h2>
+        <div class="glass-cards glass-cards--single">
+          <article class="glass-card glass-card--wide">
+            <p class="glass-card-text">We’re a small team of readers who believe the right book at the right time can feel like coming home.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer id="letter" class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <article class="letter-card glass-card glass-card--letter">
+          <h2 class="footer-heading">A letter from the founder</h2>
+          <div class="letter-content">
+          <p>This shop started in my flat. I had too many books and too many friends asking, “What should I read next?” I began writing little cards—not reviews, just who might need this book and why. That turned into a list. The list turned into a shelf. The shelf turned into this.</p>
+          <p>We don’t stock everything. We stock what we’ve lived with and would hand to someone we care about. If you tell us how you feel, we’ll find what fits.</p>
+          <p>— With care</p>
+        </div>
+        </article>
+      </div>
+    </footer>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal" id="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close quick view" data-close-modal></button>
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
